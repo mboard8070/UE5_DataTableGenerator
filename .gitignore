@@ -1,0 +1,30 @@
+# Unreal Engine 5
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+.vs/
+.vsconfig
+*.sln
+
+# Plugin build artifacts
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# Content (binary assets - not source code)
+Content/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# IDE
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.idea/
+
+# Crashpad
+CrashpadMetrics-*.pma
