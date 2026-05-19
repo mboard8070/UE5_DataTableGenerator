@@ -4,6 +4,20 @@ An Unreal Engine 5.7 editor plugin that generates DataTable assets from natural 
 
 ![Main UI](Docs/Images/ScreenWithPrompt.png)
 
+## Case Study
+
+**Problem:** DataTables are useful for game balancing and content authoring, but hand-entering rows is slow and error-prone. Generic LLM output also needs to match actual Unreal structs before it can safely become an asset.
+
+**What I built:** DataTable Streamliner is an Unreal Engine editor plugin that converts natural-language data requests into previewable, schema-aware DataTable assets using a local Ollama model.
+
+**Architecture:** The plugin connects to a local Ollama endpoint, parses generated JSON into either an AI-defined schema or an existing UScriptStruct/UserDefinedStruct, previews rows in a Slate UI, then creates or appends DataTable assets with conflict handling.
+
+**Technical depth:** The project includes menu registration, persistent configuration, model fetching, local LLM parsing, struct discovery, schema/data validation, asset creation, append mode, duplicate-row conflict handling, and screenshot-documented editor workflows.
+
+**Proof:** The README includes screenshots for the menu entry, data preview, generated assets, struct options, append/conflict dialog, and successful append flow.
+
+**Tradeoffs:** The tool keeps generation local via Ollama so project schemas and content prompts do not leave the developer machine. The preview step remains mandatory because generated content should be reviewed before becoming a project asset.
+
 ## Features
 
 - **Natural language to DataTable** — Describe your data (e.g., "12 fantasy weapons with name, damage, weight, and rarity") and get a fully populated DataTable
